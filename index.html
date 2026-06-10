@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Currency Converter</h1>
+        </header>
+
+        <main>
+            <section class="converter-section">
+                <form id="converter-form">
+
+                    <div class="amount-container">
+                        <label>&nbsp;Amount :</label>
+                        <input type="number" id="amount" required>
+                    </div>
+
+                    <hr size="1" color="#ccc" />
+
+                    <div class="currency-box">
+                        <label for="from-currency">&nbsp;From :</label>
+                        <select id="from-currency" required>
+                            <option value="USD">US Dollar (USD)</option>
+                            <option value="INR">Indian Rupee (INR)</option>
+                            <option value="EUR">Euro (EUR)</option>
+                            <option value="GBP">British Pound (GBP)</option>
+                            <option value="JPY">Japanese Yen (JPY)</option>
+                            <option value="AUD">Australian Dollar (AUD)</option>
+                            <option value="CAD">Canadian Dollar (CAD)</option>
+                            <option value="CHF">Swiss Franc (CHF)</option>
+                            <option value="CNY">Chinese Yuan (CNY)</option>
+                            <option value="SGD">Singapore Dollar (SGD)</option>
+                            <option value="NZD">New Zealand Dollar (NZD)</option>
+                            <option value="SEK">Swedish Krona (SEK)</option>
+                            <option value="NOK">Norwegian Krone (NOK)</option>
+                            <option value="DKK">Danish Krone (DKK)</option>
+                            <option value="HKD">Hong Kong Dollar (HKD)</option>
+                            <option value="KRW">South Korean Won (KRW)</option>
+                            <option value="THB">Thai Baht (THB)</option>
+                            <option value="AED">UAE Dirham (AED)</option>
+                            <option value="SAR">Saudi Riyal (SAR)</option>
+                            <option value="ZAR">South African Rand (ZAR)</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="swap-btn">Swap</button>
+
+                    <div class="currency-box">
+                        <label for="to-currency">&nbsp;To :</label>
+                        <select id="to-currency" required>
+                            <option value="INR">Indian Rupee (INR)</option>
+                            <option value="EUR">Euro (EUR)</option>
+                            <option value="GBP">British Pound (GBP)</option>
+                            <option value="JPY">Japanese Yen (JPY)</option>
+                            <option value="AUD">Australian Dollar (AUD)</option>
+                            <option value="CAD">Canadian Dollar (CAD)</option>
+                            <option value="CHF">Swiss Franc (CHF)</option>
+                            <option value="CNY">Chinese Yuan (CNY)</option>
+                            <option value="SGD">Singapore Dollar (SGD)</option>
+                            <option value="NZD">New Zealand Dollar (NZD)</option>
+                            <option value="SEK">Swedish Krona (SEK)</option>
+                            <option value="NOK">Norwegian Krone (NOK)</option>
+                            <option value="DKK">Danish Krone (DKK)</option>
+                            <option value="HKD">Hong Kong Dollar (HKD)</option>
+                            <option value="KRW">South Korean Won (KRW)</option>
+                            <option value="THB">Thai Baht (THB)</option>
+                            <option value="AED">UAE Dirham (AED)</option>
+                            <option value="SAR">Saudi Riyal (SAR)</option>
+                            <option value="ZAR">South African Rand (ZAR)</option>
+                            <option value="USD">US Dollar (USD)</option>
+                        </select>
+                    </div>
+                </form>
+
+                <div class="result">
+                    <h2>Converted Amount:</h2>
+                    <div id="resultDisplay" class="result-display">
+                        0.00
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <section class="calculator">
+
+            <table border="0" cellspacing="10" cellpadding="0">
+                <tr>
+                    <td align="center"><button class="key operator">AC</button></td>
+                    <td align="center"><button class="key operator">C</button></td>
+                    <td align="center"><button class="key operator">%</button></td>
+                    <td align="center"><button class="key operator">/</button></td>
+                </tr>
+                <tr>
+                    <td align="center"><button class="key number">7</button></td>
+                    <td align="center"><button class="key number">8</button></td>
+                    <td align="center"><button class="key number">9</button></td>
+                    <td align="center"><button class="key operator">x</button></td>
+                </tr>
+                <tr>
+                    <td align="center"><button class="key number">4</button></td>
+                    <td align="center"><button class="key number">5</button></td>
+                    <td align="center"><button class="key number">6</button></td>
+                    <td align="center"><button class="key operator">-</button></td>
+                </tr>
+                <tr>
+                    <td align="center"><button class="key number">1</button></td>
+                    <td align="center"><button class="key number">2</button></td>
+                    <td align="center"><button class="key number">3</button></td>
+                    <td align="center"><button class="key operator">+</button></td>
+                </tr>
+                <tr>
+                    <td align="center"><button class="key number">00</button></td>
+                    <td align="center"><button class="key number">0</button></td>
+                    <td align="center"><button class="key number">.</button></td>
+                    <td align="center"><button class="key equal">=</button></td>
+                </tr>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
