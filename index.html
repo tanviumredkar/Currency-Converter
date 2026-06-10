@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Currency Converter</title>
     <link rel="stylesheet" href="style.css">
-</head>
 
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
 <body>
+
     <div class="container">
         <!-- Header -->
         <header>
@@ -20,7 +22,7 @@
             <h2 id="display-amount">0</h2>
             <div class="label">Amount</div>
         </section>
-        
+
         <!-- Currency Selection -->
         <section class="currency-selectors">
             <div class="select-box">
@@ -29,7 +31,7 @@
             </div>
 
             <button class="swap-btn" id="swap-btn">
-                <i class="ph ph=arrows-left-right"></i>
+                <i class="ph ph-arrows-left-right"></i>
             </button>
 
             <div class="select-box">
@@ -37,11 +39,11 @@
                 <select id="to-currency"></select>
             </div>
         </section>
-        
+
         <!-- Result Section -->
-        <section>
-            <div class="result-card">
-                <span class="result-label">Amount</span>
+        <section class="result-card">
+            <div class="result-row">
+                <span class="result-label">Converted Amount</span>
                 <span class="result-value" id="final-result">0.00</span>
             </div>
             <div class="result-row">
@@ -59,32 +61,30 @@
             <button class="btn-op" data-val="AC">AC</button>
             <button class="btn-op" data-val="DEL"><i class="ph ph-backspace"></i></button>
             <button class="btn-op" data-val="%">%</button>
-            <button class="btn-op" data-val="/">÷</button>
-
+            <button class="btn-op operator" data-val="/">÷</button>
+            
             <button data-val="7">7</button>
             <button data-val="8">8</button>
             <button data-val="9">9</button>
-            <button class="btn-op operator" data-val="*" >x</button>
-
+            <button class="btn-op operator" data-val="*">x</button>
+            
             <button data-val="4">4</button>
             <button data-val="5">5</button>
             <button data-val="6">6</button>
             <button class="btn-op operator" data-val="-">-</button>
-
+            
             <button data-val="1">1</button>
             <button data-val="2">2</button>
             <button data-val="3">3</button>
             <button class="btn-op operator" data-val="+">+</button>
-
+            
             <button data-val="00">00</button>
             <button data-val="0">0</button>
             <button data-val=".">.</button>
             <button class="btn-op equal" data-val="=">=</button>
         </section>
-
     </div>
 
     <script src="script.js"></script>
 </body>
-
 </html>
