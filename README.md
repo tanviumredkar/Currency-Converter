@@ -31,7 +31,7 @@ A modern, interactive currency converter application with a built-in calculator.
 
 ⚡ **Offline Mode** - Fallback exchange rates available when API is unreachable
 
-📊 **Exchange Rate Display** - View the current conversion rate and last update timestamp
+📊 **Exchange Rate Display** - View the current conversion rate 
 
 ## How to Use
 
@@ -40,7 +40,7 @@ A modern, interactive currency converter application with a built-in calculator.
 
 2. **Enter Amount**
    - Use the calculator keypad to input a number
-   - Perform calculations with the operator buttons (+, −, ×, ÷)
+   - Perform calculations with the operator buttons (+, −, ×, ÷, %)
    - Press `=` to calculate and convert
 
 3. **Select Currencies**
@@ -66,7 +66,7 @@ A modern, interactive currency converter application with a built-in calculator.
 1. Enter: `100 + 50` and press `=`
 2. Select "USD" as From currency
 3. Select "INR" as To currency
-4. Result: 150 USD = ₹12,450 INR (approximate)
+4. Result: 150 USD = ₹14,305.5 INR 
 
 ## Source Code
 
@@ -78,7 +78,7 @@ Currency-Converter/
 ├── style.css           # CSS file - Styling, animations, and responsive design
 ├── script.js           # JavaScript file - Calculator logic, API integration, and DOM manipulation
 ├── README.md           # Documentation file
-└── assets/             # (Optional) Directory for images and icons
+└── screenshots/        # Directory for screenshots
 ```
 
 ### Key Source Files
@@ -113,16 +113,6 @@ Currency-Converter/
 ### API Integration
 - Uses `exchangerate-api.com` for real-time exchange rates
 - Automatic fallback to hardcoded rates if API is unavailable
-- Timestamps show when rates were last updated
-
-### File Structure
-```
-Currency-Converter/
-├── index.html      # HTML structure
-├── style.css       # Styling and animations
-├── script.js       # JavaScript logic
-└── README.md       # This file
-```
 
 ## Browser Compatibility
 
@@ -137,19 +127,3 @@ Works on modern browsers that support:
 - 🌐 Multi-language support
 - 📈 Historical exchange rate charts
 - 💾 Conversion history
-
-## Screenshots & Output Images
-
-### Application Interface
-- **Main Calculator View** - Shows the currency converter interface with calculator keypad
-- **Currency Selection** - Demonstrates the dropdown menus for selecting source and destination currencies
-- **Live Conversion** - Displays real-time exchange rate and converted amount
-- **Calculator in Action** - Shows expressions being calculated (e.g., "100 + 50 = 150")
-
-### Sample Output
-```
-Input: 100 + 50
-Selected: USD → INR
-Output: 150 USD = ₹14,305.5 INR 
-Exchange Rate: 1 USD = 95.3700 INR
-```
