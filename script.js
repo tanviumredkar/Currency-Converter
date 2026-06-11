@@ -101,15 +101,21 @@ keypadBtns.forEach(btn => {
 });
 
 function handleInput(val) {
-    if (!isNaN(val) || val === '.') {
+    const isDigit = /^\d+$/.test(val);
+    const operators = ["+", "-", "*", "/"];
+
+    if (isDigit || val === '.') {
         // Number or decimal
+        const lastOperand = currentInput.split(/[+\-*\/]/).pop();
+
+        if (val === '.') {
+            if (lastOperand.includes('.')) return; // Prevent multiple decimals in same operand
+        }
+
         if (currentInput === "0" && val !== ".") {
             currentInput = val;
-        } else if (val === "." && currentInput.includes(".")) {
-            return; // Prevent multiple decimals
         } else {
-            // Limit length
-            if (currentInput.replace('.', '').length < 12) {
+            if (currentInput.replace(/[+\-*\/]/g, '').replace('.', '').length < 12) {
                 currentInput += val;
             }
         }
@@ -118,21 +124,26 @@ function handleInput(val) {
     } else if (val === "DEL") {
         currentInput = currentInput.length > 1 ? currentInput.slice(0, -1) : "0";
     } else if (val === "%") {
-        currentInput = (parseFloat(currentInput) / 100).toString();
+        const value = evaluateExpression(currentInput);
+        currentInput = isNaN(value) ? "Error" : (value / 100).toString();
     } else if (val === "=") {
-        // Calculate result (simple eval for this demo)
-        try {
-            // Replace visual operators with JS operators
-            let expression = currentInput.replace(/×/g, '*').replace(/÷/g, '/');
-            currentInput = eval(expression).toString();
-        } catch (e) {
+        const value = evaluateExpression(currentInput);
+        if (isNaN(value)) {
             currentInput = "Error";
-            setTimeout(() => currentInput = "0", 1000);
+            setTimeout(() => {
+                currentInput = "0";
+                updateDisplay();
+                updateConversion();
+            }, 1000);
+        } else {
+            currentInput = value.toString();
         }
-    } else {
-        // Operators (+, -, *, /)
-        if (["+", "-", "*", "/"].includes(val)) {
-            if (currentInput === "0") return;
+    } else if (operators.includes(val)) {
+        if (currentInput === "Error") currentInput = "0";
+        const lastChar = currentInput.slice(-1);
+        if (operators.includes(lastChar)) {
+            currentInput = currentInput.slice(0, -1) + val;
+        } else {
             currentInput += val;
         }
     }
@@ -141,39 +152,50 @@ function handleInput(val) {
     updateConversion();
 }
 
-function updateDisplay() {
-    // Format number with commas for display
+function evaluateExpression(expr) {
+    if (expr === "" || expr === "Error") return NaN;
     try {
-        let num = parseFloat(currentInput);
-        if (!isNaN(num) && currentInput !== "Error") {
-            // Check if it's a whole number
-            if (num % 1 === 0) {
-                displayAmount.textContent = num.toLocaleString();
-            } else {
-                displayAmount.textContent = currentInput;
-            }
-        } else {
-            displayAmount.textContent = currentInput;
-        }
+        expr = expr.replace(/x/g, '*').replace(/÷/g, '/');
+        const result = eval(expr);
+        return typeof result === 'number' && Number.isFinite(result) ? result : NaN;
     } catch (e) {
-        displayAmount.textContent = currentInput;
+        return NaN;
     }
+}
+
+function updateDisplay() {
+    if (currentInput === "Error") {
+        displayAmount.textContent = "Error";
+        return;
+    }
+
+    const displayText = currentInput.replace(/\*/g, 'x').replace(/\//g, '÷');
+    if (!/[+\-*/]/.test(currentInput)) {
+        const num = parseFloat(currentInput);
+        if (!isNaN(num)) {
+            if (Number.isInteger(num)) {
+                displayAmount.textContent = num.toLocaleString();
+                return;
+            }
+        }
+    }
+
+    displayAmount.textContent = displayText;
 }
 
 // Currency Conversion Logic
 function updateConversion() {
     const fromCurrency = fromSelect.value;
     const toCurrency = toSelect.value;
-    const amount = parseFloat(currentInput);
-    
-    if (!exchangeRates[fromCurrency] || !exchangeRates[toCurrency]) return;
-    
-    // Convert: From USD -> To Currency
-    // API gives rates relative to USD
+    const amount = evaluateExpression(currentInput);
+
+    if (isNaN(amount) || !exchangeRates[fromCurrency] || !exchangeRates[toCurrency]) {
+        return;
+    }
+
     const rate = exchangeRates[toCurrency] / exchangeRates[fromCurrency];
     const convertedAmount = (amount * rate).toFixed(2);
-    
-    // Update UI
+
     finalResult.textContent = `${getSymbol(toCurrency)} ${formatNumber(convertedAmount)}`;
     exchangeRateDisplay.textContent = `1 ${fromCurrency} = ${rate.toFixed(4)} ${toCurrency}`;
 }
